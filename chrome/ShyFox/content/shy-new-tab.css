@@ -1,6 +1,8 @@
-/*== ShyFox New Tab =================================================================================================================================
+/*
 
-Styles for new tab
+ShyFox new tab
+
+the page you stare at while forgetting what you wanted to search
 
 */
 
@@ -90,7 +92,7 @@ Styles for new tab
     background-color: var(--tr-col) !important;
   }
 
-  /* height overflow */
+  /* tall screens get extra room */
   @media (height > 700px) {
     body:not(.inline-onboarding) .fixed-search .search-wrapper {
       background-color: var(--tr-col) !important;
@@ -104,7 +106,7 @@ Styles for new tab
     .outer-wrapper > main {margin-top: 0px !important;}
   }
   
-  /* margin to logo when only search is enabled */
+  /* margin under the logo when search is all that is left */
   .only-search .logo-and-wordmark {margin-top: 20px !important;}
   
   /* wallpaper */
@@ -118,7 +120,7 @@ Styles for new tab
   /* dark wallpaper */
   :root[lwt-newtab-brighttext] body {background-image: url("../../wallpaper.png") !important;}
   
-  /* light wallpaper */                                      /* `wallpaper.png` will be used when `-light` one does not exist */
+  /* light wallpaper */                                      /* no light wallpaper file then the dark one does the job and nobody complains */
   :root:not([lwt-newtab-brighttext]) body {background-image: url("../../wallpaper-light.png"), url("../../wallpaper.png") !important;}
   
   /* central box */
@@ -129,7 +131,7 @@ Styles for new tab
     border-radius: var(--giant-rounding);
   }
   
-  /* settings */
+  /* settings button */
   .icon-settings:hover {background-color: var(--tr-hov-col) !important;}
   .close-button-wrapper {background-color: transparent !important;}
   
@@ -138,7 +140,7 @@ Styles for new tab
     &:hover{background-color: var(--tr-hov-col) !important;}
   }
   
-  /* weather */
+  /* weather widget because looking out the window is too much effort */
   .weatherInfoLink:hover, .weatherButtonContextMenuWrapper:hover {
     background-color: var(--tr-hov-col) !important;
   }
@@ -147,7 +149,7 @@ Styles for new tab
   .weatherInfoLink {border-radius: 0px !important;}
   .weatherButtonContextMenuWrapper::after{display: none !important;}
   
-  /* autograph */
+  /* autograph of the original author who stopped answering a while ago */
   .activity-stream::before,
   .activity-stream::after
   {

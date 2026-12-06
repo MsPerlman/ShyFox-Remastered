@@ -1,13 +1,17 @@
-/*== ShyFox Contents ================================================================================================================================
+/*
 
-Styles for some other things stylable in userContent.css
+ShyFox contents
 
-/* extensions popups rounding */
+leftovers that only userContent can reach
+
+extension popups get rounded corners too
+
+*/
 @-moz-document url-prefix("moz-extension:"){
   body {border-radius: var(--big-rounding) !important;}
 }
 
-/* screenshots */
+/* screenshots tool */
 
 #screenshots-component{
   button {border-radius: var(--rounding) !important;}
@@ -21,8 +25,9 @@ Styles for some other things stylable in userContent.css
   }
 }
 
-/* simple translate icon */
-@media (-moz-bool-pref: "shyfox.enable.ext.mono.context.icons") {
+/* simple translate icon in monochrome
+   this one still lives in about config because pages cannot see the window title */
+@media -moz-pref("shyfox.enable.ext.mono.context.icons") {
   .simple-translate-button {
     background-image: none !important;
     &::before {
@@ -40,7 +45,7 @@ Styles for some other things stylable in userContent.css
   }
 }
 
-/* simple translate */
+/* simple translate panel */
 .simple-translate-panel{
   border-radius: var(--big-rounding) !important;
   border: 1px solid color-mix(in srgb, var(--simple-translate-main-bg) 90%, var(--simple-translate-main-text)) !important;
@@ -51,7 +56,12 @@ Styles for some other things stylable in userContent.css
   border: 1px solid color-mix(in srgb, var(--simple-translate-main-bg) 65%, var(--simple-translate-main-text)) !important;
 }
 
-/* Adaptive Tab Bar Color settings accent */
+/*
+
+Adaptive Tab Bar Color settings accent
+hardcoded extension id so yes this breaks the day they change it
+
+*/
 @-moz-document url("moz-extension://d6e33c37-61b0-488f-9899-bf896d64db63/options.html"){
   * {
     --color-link: var(--shy-color) !important;

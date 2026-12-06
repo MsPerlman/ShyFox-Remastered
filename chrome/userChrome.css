@@ -1,11 +1,14 @@
-/* imports */
+/*
+
+ShyFox Remastered for firefox 161 and up
+native vertical tabs because sidebery and the toggle extension left the party
+
+*/
 @import url("ShyFox/shy-variables.css");
 @import url("ShyFox/shy-global.css");
-@import url("ShyFox/shy-sidebar.css");
-@import url("ShyFox/shy-toolbar.css");
-@import url("ShyFox/shy-navbar.css");
+@import url("ShyFox/shy-layout.css");
+@import url("ShyFox/shy-tabs.css");
 @import url("ShyFox/shy-findbar.css");
-@import url("ShyFox/shy-controls.css");
 @import url("ShyFox/shy-compact.css");
 @import url("ShyFox/shy-icons.css");
 @import url("ShyFox/shy-floating-search.css");

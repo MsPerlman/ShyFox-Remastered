@@ -1,9 +1,10 @@
-/*== ShyFox Compact Menus ===========================================================================================================================
+/*
 
-Shrink some things so they take up less space
+ShyFox compact menus
 
+shrinks things that take way too much space
 
---- CONTEXT MENU ------------------------------------------------------------------------------------------------------------------------------------
+CONTEXT MENU
 
 */
 
@@ -29,23 +30,19 @@ menupopup > :is(menuitem, menu){
   padding-inline-start: 5px !important;
 }
 
-/* large context menu */
-@media (-moz-bool-pref: "shyfox.larger.context.menu"){
+/* large context menu toggle for people with real fingers */
+:root[titlepreface*="\200D"] {
   menupopup > :is(menuitem, menu) > * {padding: 5px 0px !important;}
 }
 
 /* margin for some menus */
 :is(.bookmark-item, #PlacesChevron, #bookmarks-menu-button, #sidebarMenu-popup) :is(menuitem, menu) {margin-inline: 5px !important;}
 
-/* remove some items from sidebar header menu */
+/* remove useless items from the sidebar header menu */
 #sidebarMenu-popup :is(menuitem[data-l10n-id="sidebar-menu-close"], menuseparator:nth-last-of-type(1)) {display: none}
-/* 
+/* EXTENSIONS MENU */
 
---- EXTENSIONS MENU ---------------------------------------------------------------------------------------------------------------------------------
-
-*/
-
-@media not (-moz-bool-pref: "shyfox.disable.compact.unified.extensions") {
+:root:not([titlepreface*="\200C"]) {
 
   #unified-extensions-view{
 

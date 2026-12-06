@@ -1,12 +1,14 @@
-/*== ShyFox about:something pages ===================================================================================================================
+/*
 
-Styles for settings, Firefox View, etc.
+ShyFox about pages
+
+settings and firefox view and every other page firefox thinks is a website
 
 */
 
 @-moz-document url-prefix("about:"), url-prefix("chrome:"){
 
-  /* accent color */
+  /* accent color again because firefox ignores it the first time */
   :root, panel, dialog, window{
     --in-content-primary-button-background-active: var(--shy-color) !important;
     --in-content-primary-button-background-hover:  var(--shy-color) !important;
@@ -50,7 +52,7 @@ Styles for settings, Firefox View, etc.
   
   button[role="tab"][selected]::before {display: none !important;}
   
-  /* big rounded corners */
+  /* big rounded corners for the big boxes */
   .menupopup-arrowscrollbox,     moz-message-bar,
   .addon-detail-contribute,      panel-list,
   .trr-message-container,
@@ -77,7 +79,7 @@ Styles for settings, Firefox View, etc.
   
   {border-radius: var(--big-rounding) !important;}
   
-  /* small rounded corners */
+  /* small rounded corners for everything else that dared to stay square */
   button:not(
     :is(
       [class*="devtools"],
@@ -102,7 +104,7 @@ Styles for settings, Firefox View, etc.
   
   {border-radius: var(--rounding) !important;}
   
-  /* only top or bottom corners */
+  /* only top or bottom corners because life is a compromise */
   .card-heading-image{
     border-top-left-radius: var(--big-rounding) !important;
     border-top-right-radius: var(--big-rounding) !important;
@@ -118,13 +120,13 @@ Styles for settings, Firefox View, etc.
     border-bottom-right-radius: var(--rounding) !important;
   }
   
-  /* dropdown menu margin */
+  /* dropdown menu margin so items stop hugging the edges */
   .tooltip-container .tooltip-panel .menuitem,
   panel-list[role="menu"] panel-item {margin-inline: 5px}
   
 }
 
-/* about:debugging thin mode */
+/* about debugging squeezed for narrow windows nobody asked but here we are */
 @-moz-document url-prefix("about:debugging") {
   @media (max-width: 700px) {
     .sidebar{

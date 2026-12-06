@@ -1,15 +1,16 @@
-/*== ShyFox Floating Search =========================================================================================================================
+/*
 
-Cool floating search panel
+ShyFox floating search
 
+the address bar floats in the middle of the screen like it owns the place
 
 */
 
-/* about:config setting */
-@media not (-moz-bool-pref: "shyfox.disable.floating.search") { 
+/* the settings button can kill it if the floating gets on your nerves */
+:root:not([titlepreface*="\200B"]) { 
   
-  /* styles for urlbar */
-  #urlbar[breakout-extend]{
+  /* address bar while typing */
+  #urlbar[popover-open]{
 
     #urlbar-input {font-size: 23.5px !important;}
     #urlbar-input-container, .urlbar-input-container {height: 50px !important;}
@@ -32,21 +33,14 @@ Cool floating search panel
     right: 18vw !important;
     width: 64vw !important;
 
-    /* cool translucent background */
-    &:before{
-      content: "";
-      position: fixed;
-      pointer-events: none;
-      border-radius: var(--rounding);
+    /*
 
-      width: 100vw;
-      height: 100vh;
+huge shadow pretending to be a dim veil over the page
+a fixed pseudo element would stick to the popover instead of the window and yes i learned that the hard way
 
-      top: 0px;
-      left: 0px;
-
-      background-color: color-mix(in srgb, var(--bg-col) 80%, transparent);
-    }
+*/
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--bg-col) 80%, transparent) !important;
+    border-radius: var(--bigger-rounding) !important;
   } 
 }
 

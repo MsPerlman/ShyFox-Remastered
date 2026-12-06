@@ -1,0 +1,67 @@
+/*
+
+ShyFox tabs
+
+the look sidebery used to give us now glued onto the native vertical tabs
+pinned tabs become fat tiles and the selected tab wears the accent color
+
+*/
+
+/* TAB LOOK */
+
+#tabbrowser-tabs[orient="vertical"]{
+  --tab-border-radius: var(--rounding) !important;
+  --tab-border-color-selected: var(--shy-color) !important;
+  /* firefox paints its new gradient border with a background layer so a plain color would break the whole rule */
+  --tab-border-color-accent: linear-gradient(var(--shy-color), var(--shy-color)) !important;
+  --tab-background-color-selected: color-mix(in srgb, var(--shy-color) 14%, var(--tb-col)) !important;
+  --tab-background-color-hover: color-mix(in srgb, var(--bt-col) 8%, transparent) !important;
+}
+
+/* the launcher sizes itself from the pinned tab width so it has to be told the panel is the panel */
+sidebar-main {--sidebar-expanded-launcher-width: 100% !important;}
+
+/* PINNED TILES
+
+   three per row and tall enough to look intentional
+   only when the panel is expanded because a collapsed launcher has no room for vanity */
+
+#tabbrowser-tabs[orient="vertical"][expanded] #pinned-tabs-container{
+  /* userchrome is not allowed to touch the grid itself anymore so we feed firefox its own variables
+     and let its grid do the math that it refuses to let us do */
+  --shy-tile-hgt: calc(var(--tab-min-height) * 1.6);
+  --tab-pinned-min-width: calc(33cqw - 12px) !important;
+  --tab-pinned-min-width-expanded: calc(33cqw - 12px) !important;
+  --tab-height-with-margin-padding: calc(var(--shy-tile-hgt) + 4px) !important;
+  min-height: var(--tab-height-with-margin-padding) !important;
+
+  .tabbrowser-tab{
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 100%;
+    padding: 2px !important;
+  }
+
+  .tab-stack, .tab-background {height: 100%;}
+  .tab-background {
+    margin: 0 !important;
+    outline: 1px solid color-mix(in srgb, var(--bt-col) 15%, transparent) !important;
+    outline-offset: -1px !important;
+  }
+  .tab-background[selected] {outline-color: var(--shy-color) !important;}
+
+  /* bigger favicon since it is the only thing a tile has to say */
+  .tab-content {justify-content: center !important; padding: 0 !important;}
+  .tab-icon-image, .tab-throbber, .tab-icon-pending, .tab-sharing-icon-overlay {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .tab-label-container {display: none !important;}
+
+  /* sound icon parks in the corner instead of fighting the favicon */
+  .tab-audio-button {
+    position: absolute !important;
+    top: 2px;
+    right: 2px;
+  }
+}

@@ -1,27 +1,21 @@
-// userchrome.css usercontent.css activate
+// ShyFox Remastered
+// drop this next to the chrome folder in your profile folder and restart firefox like it is 2005
+
+// lets firefox read userChrome and userContent because apparently that needs permission
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 
-// disable new sidebar
-user_pref("sidebar.revamp", false);
+// native vertical tabs in the new sidebar since sidebery is not invited anymore
+user_pref("sidebar.revamp", true);
+user_pref("sidebar.verticalTabs", true);
+user_pref("sidebar.visibility", "always-show");
 
-// Fill SVG Color
+// lets the svg icons take the theme colors instead of looking lost
 user_pref("svg.context-properties.content.enabled", true);
 
-// CSS's `:has()` selector 
-user_pref("layout.css.has-selector.enabled", true);
-
-// Integrated calculator at urlbar
+// calculator and unit converter in the address bar for the math you refuse to do in your head
 user_pref("browser.urlbar.suggest.calculator", true);
-
-// Integrated unit convertor at urlbar
 user_pref("browser.urlbar.unitConversion.enabled", true);
 
-// Trim  URL
+// trims the url because nobody reads https anyway
 user_pref("browser.urlbar.trimHttps", true);
 user_pref("browser.urlbar.trimURLs", true);
-
-// GTK rounded corners
-user_pref("widget.gtk.rounded-bottom-corners.enabled", true);
-
-// Who is bogus? (fixes Sidebery tab dragging on Linux)
-user_pref("widget.gtk.ignore-bogus-leave-notify", 1);

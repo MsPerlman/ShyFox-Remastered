@@ -1,16 +1,17 @@
-/*== ShyFox Icons ===================================================================================================================================
+/*
 
-Adding icons to all sorts of places
+ShyFox icons
 
+icons in places that had none and probably did not want any
 
---- BOOKMARKS TOOLBAR -------------------------------------------------------------------------------------------------------------------------------
+BOOKMARKS TOOLBAR
 
 */
 
-/* overflow */  
+/* overflow button */  
 #PlacesChevron {list-style-image: url("../icons/bookmarks-toolbar.svg") !important;}
 
-/* hide folders icons */
+/* folder icons hidden */
 .bookmark-item[container="true"] .toolbarbutton-icon {display: none}
 
 /* other bookmarks */
@@ -24,70 +25,55 @@ Adding icons to all sorts of places
   background-image: url("../icons/book.svg") !important;
 }
 
-/* 
+/*
 
---- MONOCHROME EXTENSIONS ---------------------------------------------------------------------------------------------------------------------------
+MONOCHROME EXTENSIONS
 
-Monochrome icons for some extensions
-
+monochrome icons for a few extensions that refuse to match anything
 
 */
 
-@media (-moz-bool-pref: "shyfox.enable.ext.mono.toolbar.icons") {
+:root[titlepreface*="\2061"] {
 
-  /* Userchrome Toggle => sidebar icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button):is([data-extensionid="userchrome-toggle-extended@n2ezr.ru"]) 
-  .toolbarbutton-icon {
-    list-style-image: url("../icons/command-frames.svg");
-  }
-
-  /* uBlock Origin => custom svg icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="uBlock0@raymondhill.net"] 
+    /* uBlock Origin custom icon */
+  .webextension-browser-action[data-extensionid="uBlock0@raymondhill.net"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/ublock.svg");
   }
 
-  /* Bitwarden => custom svg icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="{446900e4-71c2-419f-a6a7-df9c091e268b}"] 
+  /* Bitwarden custom icon */
+  .webextension-browser-action[data-extensionid="{446900e4-71c2-419f-a6a7-df9c091e268b}"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/bitwarden.svg");
   }
 
-  /* Privacy Badger => it's own monochrome icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="jid1-MnnxcxisBPnSXQ@jetpack"] 
+  /* Privacy Badger already ships its own monochrome icon bless them */
+  .webextension-browser-action[data-extensionid="jid1-MnnxcxisBPnSXQ@jetpack"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/PrivacyBadger.svg");
     scale: 1.3;
   }
 
-  /* Dark Reader => custom svg icon (moon) */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="addon@darkreader.org"] 
+  /* Dark Reader moon icon */
+  .webextension-browser-action[data-extensionid="addon@darkreader.org"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/moon.svg");
   }
   
-  /* Video Download Helper => custom svg icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="{b9db16a4-6edc-47ec-a1f4-b86292ed211d}"] 
+  /* Video Download Helper custom icon */
+  .webextension-browser-action[data-extensionid="{b9db16a4-6edc-47ec-a1f4-b86292ed211d}"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/video-download-helper.svg");
   }
   
-  /* Auto Tab Discard => power icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="{c2c003ee-bd69-42a2-b0e9-6f34222cb046}"] 
+  /* Auto Tab Discard power icon */
+  .webextension-browser-action[data-extensionid="{c2c003ee-bd69-42a2-b0e9-6f34222cb046}"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/quit.svg");
   }
   
-  /* Midnight Lizard => custom svg icon */
-  :is(.webextension-browser-action,
-  .eom-addon-button)[data-extensionid="{8fbc7259-8015-4172-9af1-20e1edfbbd3a}"] 
+  /* Midnight Lizard custom icon */
+  .webextension-browser-action[data-extensionid="{8fbc7259-8015-4172-9af1-20e1edfbbd3a}"] 
   .toolbarbutton-icon {
     list-style-image: url("../icons/midnight-lizard.svg");
     scale: 1.3;
@@ -104,23 +90,23 @@ Monochrome icons for some extensions
 
 /* context menu */
 
-@media (-moz-bool-pref: "shyfox.enable.ext.mono.context.icons") {
-  #contentAreaContextMenu, #toolbar-context-menu, #unified-extensions-context-menu{
+:root[titlepreface*="\2062"] {
+  #contentAreaContextMenu, #tabContextMenu, #toolbar-context-menu, #unified-extensions-context-menu{
     /* ublock */
     menuitem[id*="ublock0_raymondhill_net-menuitem-_uBlock0-"]{
-      .menu-iconic-icon {opacity: 0 !important;}
+      .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/ublock.svg") !important;
     }
 
     /* simple translate */
     :is(menu, menuitem):not(menu *)[id*="simple-translate_sienori-menuitem-"] {
-      .menu-iconic-icon {opacity: 0 !important;}
+      .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/translate.svg") !important;
     }
 
     /* bitwarden */
     #_446900e4-71c2-419f-a6a7-df9c091e268b_-menuitem-_root{
-      .menu-iconic-icon {opacity: 0 !important;}
+      .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/bitwarden.svg") !important;
       & > menupopup{
         & > *[id*="-menuitem-_autofill"] {background-image: url("chrome://browser/skin/login.svg")!important;}
@@ -139,48 +125,41 @@ Monochrome icons for some extensions
 
     /* clean url */
     #_74145f27-f039-47ce-a470-a662b129930a_-menuitem-_copy-link-to-clipboard{
-      .menu-iconic-icon {opacity: 0 !important;}
+      .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/eraser.svg") !important;
     }
     
     /* video download helper */
     #_b9db16a4-6edc-47ec-a1f4-b86292ed211d_-menuitem-_vdh-top{
-      .menu-iconic-icon {opacity: 0 !important;}
+      .menu-icon {opacity: 0 !important;}
       background-image: url("../icons/video-download-helper.svg") !important;
     }
   }
   
-  /* sidebar switcher */
+  /* sidebar switcher menu */
   
   /* Bitwarden */
   #sidebarswitcher_menu__446900e4-71c2-419f-a6a7-df9c091e268b_-sidebar-action{
-    .menu-iconic-icon {opacity: 0 !important;}
+    .menu-icon {opacity: 0 !important;}
     background-image: url("../icons/bitwarden.svg") !important;
   }
   #sidebar-switcher-target[style*="fde67d36-ff48-49e7-8ec4-3cf26deea141"] #sidebar-icon {list-style-image: url("../icons/bitwarden.svg") !important;}
 
   /* Video Download Helper */
   #sidebarswitcher_menu__b9db16a4-6edc-47ec-a1f4-b86292ed211d_-sidebar-action{
-    .menu-iconic-icon {opacity: 0 !important;}
+    .menu-icon {opacity: 0 !important;}
     background-image: url("../icons/video-download-helper.svg") !important;
   }
   #sidebar-switcher-target[style*="89b69b2a-5ae9-4b43-addc-4bf789f8448f"] #sidebar-icon {list-style-image: url("../icons/video-download-helper.svg") !important;}
 }
 
-/* 
-
---- MENU --------------------------------------------------------------------------------------------------------------------------------------------
-
-
-*/
+/* MENU */
 
 /* icons color */
 #appMenu-multiView .subviewbutton::before,
-#appMenu-proton-update-banner::before,
-#protections-popup-tp-switch-breakage-link::before,
 #downloadsHistory .button-icon,
 #PanelUI-fxa-menu-syncnow-button::before,
-.subviewbutton:not(#appMenu-proton-update-banner) > image 
+.subviewbutton > image 
 {
   fill: currentColor !important;
   fill-opacity: var(--toolbarbutton-icon-fill-opacity) !important;
@@ -193,17 +172,15 @@ Monochrome icons for some extensions
 #identity-popup-clear-sitedata-button .toolbarbutton-text,
 #unified-extensions-manage-extensions .toolbarbutton-text,
 #widget-overflow .toolbarbutton-text,
-#protections-popup-tp-switch-breakage-link .toolbarbutton-text,
 #downloadsPanel #downloadsHistory .button-text,
 .protections-popup-footer-button-label
 {padding-left: 6px !important;}
 
 /* security popup */
-#protections-popup-tp-switch-breakage-link::before {content: url("chrome://global/skin/icons/help.svg"); scale: 1.1}
 #protections-popup-settings-button {list-style-image: url("chrome://global/skin/icons/settings.svg");}
 #protections-popup-show-report-stack {list-style-image: url("../icons/dashboard.svg");}
 
-/* delete cookies */
+/* delete cookies button */
 #identity-popup-clear-sitedata-button {list-style-image: url("../icons/trash.svg");}
 
 /* extensions popup */
@@ -211,7 +188,6 @@ Monochrome icons for some extensions
 
 /* main menu */
 #appMenu-fxa-separator{border-image: none !important;}
-#appMenu-proton-update-banner::before {content: url("../icons/whatsnew.svg");}
 #appMenu-new-tab-button2 {list-style-image: url("../icons/new-tab.svg");}
 #appMenu-new-window-button2 {list-style-image: url("../icons/window.svg");}
 #appMenu-new-private-window-button2 {list-style-image: url("chrome://browser/skin/privateBrowsing.svg");}
@@ -224,7 +200,7 @@ Monochrome icons for some extensions
 #appMenu-save-file-button2 {list-style-image: url("../icons/toolbarButton-download.svg");}
 #appMenu-find-button2 {list-style-image: url("chrome://global/skin/icons/search-glass.svg");}
 #appMenu-translate-button {list-style-image: url("../icons/translate.svg");}
-#appMenu-zoom-controls::before, #appMenu-zoom-controls2::before {content: url("../icons/screenshot.svg");}
+#appMenu-zoom-controls::before {content: url("../icons/screenshot.svg");}
 #appMenu-settings-button {list-style-image: url("chrome://global/skin/icons/settings.svg");}
 #appMenu-more-button2 {list-style-image: url("../icons/ion.svg");}
 #appMenu-help-button2 {list-style-image: url("chrome://global/skin/icons/help.svg");}
@@ -234,7 +210,6 @@ Monochrome icons for some extensions
 #PanelUI-fxa-menu-syncnow-button::before {content: url("chrome://browser/skin/sync.svg"); width: 13px; height: 15px; scale: 1.5; padding-right: 5px}
 #PanelUI-fxa-menu-connect-device-button {list-style-image: url("../icons/add-device.svg");}
 #PanelUI-fxa-menu-sendtab-button {list-style-image: url("../icons/send-to-device.svg");}
-#PanelUI-fxa-menu-sync-prefs-button {list-style-image: url("chrome://global/skin/icons/settings.svg");}
 #PanelUI-fxa-menu-account-signout-button {list-style-image: url("../icons/sign-out.svg");}
 
 #panelMenuBookmarkThisPage {list-style-image: url("chrome://browser/skin/bookmark-hollow.svg");}
@@ -248,7 +223,7 @@ Monochrome icons for some extensions
 #PanelUI-historyMore {list-style-image: url(chrome://browser/skin/history.svg);}
 #appMenuRecentlyClosedTabs {list-style-image: url("../icons/tab.svg");}
 #appMenuRecentlyClosedWindows {list-style-image: url("chrome://browser/skin/window.svg");}
-#appMenuRestoreSession, #appMenu-restoreSession {list-style-image: url("../icons/restore-session.svg");}
+#appMenu-restoreSession {list-style-image: url("../icons/restore-session.svg");}
   
 #appmenu-moreTools-button, #overflowMenu-customize-button {list-style-image: url("chrome://browser/skin/customize.svg");}
 
@@ -288,22 +263,17 @@ Monochrome icons for some extensions
 #appMenu_feedbackPage {list-style-image: url("../icons/send.svg");}
 #appMenu_helpSafeMode {list-style-image: url("chrome://devtools/skin/images/debugging-workers.svg");}
 #appMenu_troubleShooting {list-style-image: url("chrome://global/skin/icons/more.svg");}
-#appMenu-report-broken-site-button, #appMenu_help_reportSiteIssue {list-style-image: url("chrome://global/skin/icons/lightbulb.svg");}
 #appMenu_menu_HelpPopup_reportPhishingtoolmenu {list-style-image: url("chrome://global/skin/icons/warning.svg");}
 #appMenu_helpSwitchDevice {list-style-image: url("../icons/add-device.svg");}
 #appMenu_aboutName {list-style-image: url("chrome://global/skin/icons/info.svg");}
   
 #downloadsHistory {list-style-image: url("chrome://browser/skin/downloads/downloads.svg");}
 
-/* 
-
---- CONTEXT MENU ------------------------------------------------------------------------------------------------------------------------------------
-
-
-*/
+/* CONTEXT MENU */
 
 :is(
   #toolbar-context-menu,
+  #tabContextMenu,
   #contentAreaContextMenu,
   #unified-extensions-context-menu,
   #downloadsContextMenu,
@@ -323,22 +293,17 @@ Monochrome icons for some extensions
   background-position-y: center !important;
   background-size: 16px !important;
   
-  /* various paddings/margins tweaks */
-  &:not(.menuitem-iconic, .menu-iconic, [type="checkbox"], [type="radio"]) > label {margin-inline-start: 21px !important;}
+  /* paddings and margins tweaked until it stopped looking wrong */
+  &:not(.menuitem-iconic, .menu-iconic, [type="checkbox"], [type="radio"]) > label:not(.menu-accel) {margin-inline-start: 21px !important;}
 
-  .menu-iconic-left{
-    width: 22px !important;
-    padding-inline-end: 6px !important;
-    margin-inline: 0px !important;
-  }
   
-  .menu-iconic-text {margin-inline-start: -1px !important;}
+  .menu-text {margin-inline-start: -1px !important;}
   &:not(:is(menu, [acceltext])) {padding-right: 0px !important;}
 }
 
-@media (-moz-bool-pref: "shyfox.enable.context.menu.icons") {
+:root[titlepreface*="\2060"] {
   
-  /* in page context menu */
+  /* page context menu */
   #contentAreaContextMenu{
     & > #context-back {background-image: url("chrome://browser/skin/back.svg") !important;}
     & > #context-forward {background-image: url("chrome://browser/skin/forward.svg") !important;}
@@ -348,7 +313,7 @@ Monochrome icons for some extensions
     
     #context-openlinkincurrent {background-image: url("../icons/link-square.svg") !important;}
     #context-openlinkintab {background-image: url("../icons/new-tab.svg") !important;}
-    context-openlinkincontainertab, #context-openlinkinusercontext-menu {background-image: url("../icons/container-openin-16.svg") !important;}
+    #context-openlinkincontainertab, #context-openlinkinusercontext-menu {background-image: url("../icons/container-openin-16.svg") !important;}
     #context-openlink {background-image: url("../icons/window.svg") !important;}
     #context-openlinkprivate {background-image: url("chrome://browser/skin/privateBrowsing.svg") !important;}
     
@@ -361,7 +326,6 @@ Monochrome icons for some extensions
     #context-redo, #context-pdfjs-redo {background-image: url("../icons/redo.svg") !important;}
 
     #context-savepage {background-image: url("chrome://browser/skin/downloads/downloads.svg") !important;}
-    #context-pocket {background-image: url("../icons/pocket-outline.svg") !important;}
     #context-sendpagetodevice {background-image: url("../icons/send-to-device.svg") !important;}
     #context-cut, #context-pdfjs-cut {background-image: url("../icons/edit-cut.svg") !important;}
     #context-copy, #context-pdfjs-copy {background-image: url("../icons/edit-copy.svg") !important;}
@@ -369,7 +333,7 @@ Monochrome icons for some extensions
     #context-paste, #context-pdfjs-paste {background-image: url("../icons/edit-paste.svg") !important;}
     #context-paste-no-formatting {background-image: url("../icons/paste-text.svg") !important;}
     #context-delete, #context-pdfjs-delete {background-image: url("../icons/trash.svg") !important;}
-    #context-selectall, #context-pdfjs-selectall {background-image: url("../icons/select-all-on.svg") !important;}
+    #context-selectall, #context-pdfjs-select-all {background-image: url("../icons/select-all-on.svg") !important;}
     #context-pdfjs-highlight-selection {background-image: url("../icons/toolbarButton-editorHighlight.svg") !important;}
     
     #context-media-play {background-image: url("chrome://global/skin/media/play-fill.svg") !important;}
@@ -404,7 +368,6 @@ Monochrome icons for some extensions
 
     #context-bookmarklink {background-image: url("chrome://browser/skin/bookmark.svg") !important;}
     #context-savelink {background-image: url("../icons/toolbarButton-download.svg") !important;}
-    #context-savelinktopocket {background-image: url("../icons/pocket-outline.svg") !important;}
     #context-copyemail {background-image: url("../icons/mail.svg") !important;}
     #context-copyphone {background-image: url("../icons/device-phone.svg") !important;}
     #context-copylink {background-image: url("../icons/link.svg") !important;}
@@ -413,7 +376,6 @@ Monochrome icons for some extensions
 
     #context-searchselect {background-image: url(chrome://global/skin/icons/search-glass.svg) !important;}
     #context-searchselect-private {background-image: url("../icons/private-favicon.svg") !important;}
-    #context-keywordfield {background-image: url("chrome://browser/skin/bookmark.svg") !important;}
     
     #context-translate-selection {background-image: url("../icons/translate.svg") !important;}
 
@@ -431,8 +393,76 @@ Monochrome icons for some extensions
     #manage-saved-logins {background-image: url("../icons/key-multiple.svg") !important;}
     #use-relay-mask {background-image: url("../icons/relay-logo.svg") !important;}
     #context-reveal-password {background-image: url("../icons/eye-show.svg") !important;}
+
+    /* everything firefox added to this menu after upstream stopped caring */
+    #context-viewsource-wrapLongLines {background-image: url("../icons/auto-fit-width.svg") !important;}
+    #context-viewsource-highlightSyntax {background-image: url("../icons/code.svg") !important;}
+    #context-openlinksmartwindow, #context-use-mini-window {background-image: url("../icons/window.svg") !important;}
+    #context-previewlink {background-image: url("../icons/eye-show.svg") !important;}
+    #context-media-loop {background-image: url("../icons/arrow-repeat-all.svg") !important;}
+    #context-video-pictureinpicture {background-image: url("chrome://global/skin/media/picture-in-picture-open.svg") !important;}
+    #context-imagetext {background-image: url("../icons/copy-select.svg") !important;}
+    #context-pdfjs-comment-selection {background-image: url("../icons/edit-active.svg") !important;}
+    #context-copy-link-to-highlight {background-image: url("../icons/link.svg") !important;}
+    #context-copy-clean-link-to-highlight {background-image: url("../icons/link-no-tracking.svg") !important;}
+    #context-remove-highlight {background-image: url("../icons/eraser.svg") !important;}
+    #context-pdfjs-copy-page {background-image: url("../icons/edit-copy.svg") !important;}
+    #context-pdfjs-cut-page {background-image: url("../icons/edit-cut.svg") !important;}
+    #context-pdfjs-delete-page {background-image: url("../icons/trash.svg") !important;}
+    #context-pdfjs-save-page, #context-saveframe {background-image: url("../icons/toolbarButton-download.svg") !important;}
+    #context-add-engine {background-image: url("chrome://global/skin/icons/search-glass.svg") !important;}
+    #context-ask-chat {background-image: url("chrome://global/skin/icons/highlights.svg") !important;}
+    #frame {background-image: url("../icons/command-frames.svg") !important;}
+    #context-showonlythisframe {background-image: url("../icons/content-view.svg") !important;}
+    #context-openframeintab {background-image: url("../icons/new-tab.svg") !important;}
+    #context-openframe {background-image: url("../icons/window.svg") !important;}
+    #context-reloadframe {background-image: url("chrome://global/skin/icons/reload.svg") !important;}
+    #context-bookmarkframe {background-image: url("chrome://browser/skin/bookmark-hollow.svg") !important;}
+    #context-printframe {background-image: url("chrome://global/skin/icons/print.svg") !important;}
+    #context-viewframesource {background-image: url("../icons/document-search.svg") !important;}
+    #context-viewframeinfo {background-image: url("chrome://global/skin/icons/info.svg") !important;}
+    #spell-check-enabled {background-image: url("../icons/text-proofing-tools.svg") !important;}
   }
   
+  /* tab context menu
+     upstream never styled it because sidebery had its own so this one starts from nothing like the rest of us */
+  #tabContextMenu{
+    #context_openANewTab {background-image: url("../icons/new-tab.svg") !important;}
+    #context_moveTabToNewGroup, #context_moveSplitViewToNewGroup, #context_moveTabToGroupNewGroup, #context_addTabToGroupNewGroup {background-image: url("../icons/tab-multiple.svg") !important;}
+    #context_moveTabToGroup, #context_addTabToGroup, #context_moveTabToSavedGroup, #context_addTabToSavedGroup {background-image: url("../icons/tab-desktop-multiple.svg") !important;}
+    #context_ungroupTab, #context_ungroupSplitView {background-image: url("../icons/tab.svg") !important;}
+    #context_moveTabToSplitView, #context_separateSplitView {background-image: url("../icons/document-landscape-split-hint.svg") !important;}
+    #context_reverseSplitView {background-image: url("../icons/arrow-swap.svg") !important;}
+    #context_reloadTab, #context_reloadSelectedTabs {background-image: url("chrome://global/skin/icons/reload.svg") !important;}
+    #context_playTab, #context_playSelectedTabs {background-image: url("chrome://global/skin/media/play-fill.svg") !important;}
+    #context_toggleMuteTab, #context_toggleMuteSelectedTabs {background-image: url("chrome://global/skin/media/audio-muted.svg") !important;}
+    #context_pinTab, #context_pinSelectedTabs {background-image: url("../icons/pin-tab.svg") !important;}
+    #context_unpinTab, #context_unpinSelectedTabs {background-image: url("../icons/unpin-tab.svg") !important;}
+    #context_unloadTab {background-image: url("../icons/tab-unload.svg") !important;}
+    #context_duplicateTab, #context_duplicateTabs {background-image: url("../icons/tab-copy.svg") !important;}
+    #context_askChat, #context_askChatSummarize, #context_createAITab {background-image: url("chrome://global/skin/icons/highlights.svg") !important;}
+    #context_bookmarkTab, #context_bookmarkSelectedTabs {background-image: url("chrome://browser/skin/bookmark-hollow.svg") !important;}
+    #context_addNote, #context_editNote {background-image: url("../icons/edit-active.svg") !important;}
+    #context_moveTabOptions {background-image: url("../icons/arrow-between-down.svg") !important;}
+    #context_moveToStart {background-image: url("../icons/up-arrow.svg") !important;}
+    #context_moveToEnd {background-image: url("../icons/down-arrow.svg") !important;}
+    #context_openTabInWindow {background-image: url("../icons/movetowindow-16.svg") !important;}
+    #context_openTabInMiniWindow {background-image: url("../icons/window.svg") !important;}
+    #context_reopenInContainer {background-image: url("../icons/container-openin-16.svg") !important;}
+    #context_selectAllTabs {background-image: url("../icons/select-all-on.svg") !important;}
+    #context_shareSelectedTabs, .share-tab-url-item {background-image: url("../icons/share.svg") !important;}
+    #context_sendTabToDevice {background-image: url("../icons/send-to-device.svg") !important;}
+    #context_closeTab {background-image: url("chrome://global/skin/icons/close.svg") !important;}
+    #context_closeDuplicateTabs {background-image: url("../icons/filter-dismiss.svg") !important;}
+    #context_closeTabOptions {background-image: url("../icons/dismiss-filled.svg") !important;}
+    #context_closeTabsToTheStart {background-image: url("../icons/up-arrow.svg") !important;}
+    #context_closeTabsToTheEnd {background-image: url("../icons/down-arrow.svg") !important;}
+    #context_closeOtherTabs {background-image: url("../icons/tab-desktop-multiple-bottom.svg") !important;}
+    #context_undoCloseTab {background-image: url("../icons/history-reverse.svg") !important;}
+    #context_fullscreenAutohide {background-image: url("../icons/eye-hide.svg") !important;}
+    #context_fullscreenExit {background-image: url("../icons/exit-fullscreen.svg") !important;}
+  }
+
   /* toolbar context menu */
   #toolbar-context-menu, #unified-extensions-context-menu{
     .customize-context-manageExtension, .unified-extensions-context-menu-manage-extension {background-image: url("chrome://global/skin/icons/settings.svg") !important;}
@@ -445,6 +475,19 @@ Monochrome icons for some extensions
     
     .unified-extensions-context-menu-move-widget-up {background-image: url("../icons/up-arrow.svg") !important;}
     .unified-extensions-context-menu-move-widget-down {background-image: url("../icons/down-arrow.svg") !important;}
+
+    #toolbar-context-openANewTab {background-image: url("../icons/new-tab.svg") !important;}
+    #toolbar-context-reloadSelectedTab, #toolbar-context-reloadSelectedTabs {background-image: url("chrome://global/skin/icons/reload.svg") !important;}
+    #toolbar-context-bookmarkSelectedTab, #toolbar-context-bookmarkSelectedTabs {background-image: url("chrome://browser/skin/bookmark-hollow.svg") !important;}
+    #toolbar-context-selectAllTabs {background-image: url("../icons/select-all-on.svg") !important;}
+    #toolbar-context-undoCloseTab {background-image: url("../icons/history-reverse.svg") !important;}
+    #toolbar-context-customize-sidebar {background-image: url("chrome://global/skin/icons/settings.svg") !important;}
+    #toolbar-context-toggle-vertical-tabs {background-image: url("chrome://browser/skin/sidebar-expanded.svg") !important;}
+    #toolbar-context-autohide-downloads-button, #toolbar-context-full-screen-autohide {background-image: url("../icons/eye-hide.svg") !important;}
+    #toolbar-context-always-show-extensions-button {background-image: url("../icons/eye-show.svg") !important;}
+    .customize-context-pinToToolbar {background-image: url("../icons/pin-tab.svg") !important;}
+    #toolbar-context-always-open-downloads-panel {background-image: url("chrome://browser/skin/downloads/downloads.svg") !important;}
+    #toolbar-context-full-screen-exit {background-image: url("../icons/exit-fullscreen.svg") !important;}
   }
   
   /* bookmarks context menu */
@@ -468,6 +511,10 @@ Monochrome icons for some extensions
     #placesContext_new\:folder {background-image: url("chrome://global/skin/icons/folder.svg") !important;}
     #placesContext_showAllBookmarks {background-image: url("chrome://browser/skin/bookmark-star-on-tray.svg") !important;}
     #toggle_PersonalToolbar {background-image: url("../icons/bookmarks-toolbar-alt.svg") !important;}
+    #placesContext_showInFolder {background-image: url("../icons/folder-open.svg") !important;}
+    #contentsharing_sharefolder {background-image: url("../icons/share.svg") !important;}
+    #placesContext_removeTag {background-image: url("../icons/tag.svg") !important;}
+    #placesContext_createBookmark {background-image: url("chrome://browser/skin/bookmark.svg") !important;}
   }
   
   /* downloads context menu */
@@ -495,10 +542,10 @@ Monochrome icons for some extensions
   }
   
   /* bookmarks button menu */
-  #main-window:has(#PersonalToolbar[collapsed="true"]) #BMB_bookmarksPopup #BMB_viewBookmarksToolbar {background-image: url("../icons/eye-show.svg") !important;}
+  &:has(#PersonalToolbar[collapsed="true"]) #BMB_bookmarksPopup #BMB_viewBookmarksToolbar {background-image: url("../icons/eye-show.svg") !important;}
   #BMB_bookmarksPopup{
     #BMB_viewBookmarksToolbar {background-image: url("../icons/eye-hide.svg") !important;}
-    #BMB_viewBookmarksSidebar {background-image: url("chrome://browser/skin/sidebars.svg") !important;}
+    #BMB_viewBookmarksSidebar {background-image: url("chrome://browser/skin/sidebar-expanded.svg") !important;}
     #BMB_searchBookmarks {background-image: url(chrome://global/skin/icons/search-glass.svg) !important}
     #BMB_mobileBookmarks {background-image: url(../icons/device-phone.svg) !important;}
     

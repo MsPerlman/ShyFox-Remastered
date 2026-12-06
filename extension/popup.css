@@ -1,0 +1,64 @@
+/* the settings panel trying its best to look like it belongs */
+
+:root {
+  color-scheme: light dark;
+  --accent: #3584E4;
+  font: menu;
+}
+
+body {
+  width: 260px;
+  margin: 0;
+  padding: 12px 14px 14px;
+}
+
+h1 {
+  font-size: 1.15em;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin: 14px 0 6px;
+}
+
+#accents {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  outline-offset: 2px;
+
+  &[aria-checked="true"] {border-color: CanvasText;}
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {background: color-mix(in srgb, CanvasText 8%, transparent);}
+}
+
+input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin: 0;
+}

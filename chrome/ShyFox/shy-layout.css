@@ -1,0 +1,266 @@
+/*
+
+ShyFox layout
+
+replaces the old sidebar toolbar navbar and controls files
+built on the native vertical tabs since sidebery and the toggle extension retired themselves
+panels hide and slide back when the mouse hits the window edge
+
+top edge gives the toolbox with navbar bookmarks and window controls
+left edge gives the vertical tabs
+
+panels stay out while hovered or focused or while one of their menus is open
+
+*/
+
+/* WEBSITE FRAME */
+
+#browser, .browserStack, .browserContainer {background: var(--bg-col) !important;}
+
+#tabbrowser-tabbox{
+  margin: var(--top-margin) var(--right-margin) var(--bottom-margin) var(--left-margin) !important;
+  transition: var(--transition) !important;
+  outline: none !important;
+}
+
+/* rounded corners painted over the page because a web page refuses to be clipped like a normal element */
+:root:not([inFullscreen], [inDOMFullscreen], [titlepreface*="\180B"]) #tabbrowser-tabpanels::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: -1px;
+  border: var(--outline);
+  border-radius: var(--big-rounding);
+  box-shadow: 0 0 0 100px var(--bg-col) !important;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+
+#tabbrowser-tabpanels browser[type="content"] {margin: 0 !important;}
+
+/* the frame around the page drags the window because the real titlebar now lives in a panel that hides
+   so grab the margin and move the thing like it is 1998 */
+:root:not([inFullscreen], [inDOMFullscreen], [titlepreface*="\180B"]) #browser {-moz-window-dragging: drag;}
+#tabbrowser-tabbox, #sidebar-box, #sidebar-splitter {-moz-window-dragging: no-drag;}
+
+/* private window outline in purple so you know you are being sneaky */
+#main-window[privatebrowsingmode="temporary"] {--outline: 1px solid var(--private-col) !important;}
+
+/* popups like google login and fullscreen videos get no chrome at all */
+#main-window:is([chromehidden*="toolbar"], [inDOMFullscreen]){
+  #navigator-toolbox, #sidebar-container {display: none !important;}
+}
+
+/* SHARED PANEL LOOK */
+
+:root:not([customizing], [inFullscreen], [inDOMFullscreen], [chromehidden*="toolbar"]){
+
+  #navigator-toolbox,
+  #sidebar-container
+  {
+    position: fixed !important;
+    z-index: 10 !important;
+    overflow: visible !important;   /* firefox clips the toolbox for no reason and the edge bar vanishes with it */
+
+    background-color: var(--tb-col) !important;
+    border: var(--outline) !important;
+    outline: var(--shadow) !important;
+    border-radius: var(--big-rounding) !important;
+
+    /* hide with a delay so the panel survives the trip to its own menus */
+    transition: translate var(--trans-dur) ease-out var(--hide-delay), opacity var(--trans-dur) ease-out var(--hide-delay) !important;
+
+    /* edge bar is the little handle of a hidden panel and also the thing you hover */
+    &::after{
+      content: "";
+      position: absolute;
+      border-radius: var(--rounding);
+      background-color: var(--bt-col);
+      opacity: var(--hide-bar-opct);
+      transition: opacity var(--trans-dur);
+    }
+
+    /* revealed */
+    &:is(:hover, :focus-within, :has([open], [popover-open], #toolbar-menubar:not([inactive]))){
+      translate: none !important;
+      transition-delay: 0s !important;
+      &::after {opacity: 0;}
+    }
+  }
+
+  /* TOP TOOLBOX */
+
+  /*
+
+windows steals the top 7 pixels of a non maximized window for resizing
+so the hover zone digs a bit into the page and nobody will notice
+
+*/
+  &[sizemode="normal"] {--top-grab: 9px;}
+
+  #navigator-toolbox{
+    top: var(--margin);
+    left: calc(var(--margin) * 2);
+    right: calc(var(--margin) * 2);
+    translate: 0 calc(-100% - var(--margin) * 2);
+
+    &::after{
+      top: calc(100% + var(--margin) + var(--hide-bar-padding));
+      left: 10%;
+      width: 80%;
+      height: calc(var(--margin) - var(--hide-bar-padding) * 2);
+    }
+
+    /* hover zone covers the panel and the gaps around it whether it is in or out */
+    &::before{
+      content: "";
+      position: absolute;
+      z-index: -1;
+      /* reaches 2px past the window edge so the very first pixel row still counts when you fling the mouse up */
+      inset: calc(var(--margin) * -1 - 2px) 0 calc(var(--margin) * -2 - 1px - var(--top-grab, 0px)) 0;
+    }
+  }
+
+  /* loading progress on the top edge bar */
+  &:has(.tabbrowser-tab[selected][busy]) #navigator-toolbox::after{
+    opacity: 0.6;
+    background: linear-gradient(to right, var(--shy-color) 0 var(--shy-tab-load-pcent), var(--bt-col) var(--shy-tab-load-pcent) 100%);
+  }
+
+  /* download progress on the top edge bar
+
+     firefox only tells the tiny pie on the downloads button how far along it is
+     so a pseudo element of that pie sneaks out and paints itself over the edge bar
+     the translated toolbox is its containing block so it rides along when the panel hides
+     and once the panel is out it lands below the window where nobody has to look at it */
+  #downloads-button[progress]:not([notification]) #downloads-indicator-progress-inner::before{
+    content: "";
+    position: fixed;
+    visibility: visible;
+    top: calc(100% + var(--margin) + var(--hide-bar-padding));
+    left: 10%;
+    width: 80%;
+    height: calc(var(--margin) - var(--hide-bar-padding) * 2);
+    border-radius: var(--rounding);
+    opacity: 0.8;
+    background: linear-gradient(to right, var(--shy-color) 0 var(--download-progress-pcent), var(--bt-col) var(--download-progress-pcent) 100%);
+    pointer-events: none;
+  }
+  &[titlepreface*="A"] #downloads-indicator-progress-inner::before {display: none;}
+
+  /* LEFT VERTICAL TABS */
+
+  /* the settings extension raises this flag while a tab context menu is open
+     without it the tabs panel bails out the moment your mouse goes for the menu */
+  &[titlepreface*="\180E"] #sidebar-container {
+    translate: none !important;
+    transition-delay: 0s !important;
+    &::after {opacity: 0;}
+  }
+
+  #sidebar-container{
+    top: calc(var(--margin) * 2);
+    bottom: calc(var(--margin) * 2);
+    left: var(--margin);
+    width: var(--sdbr-wdt) !important;
+    max-width: 75vw !important;
+    translate: calc(-100% - var(--margin) * 2) 0;
+
+    &::after{
+      left: calc(100% + var(--margin) + var(--hide-bar-padding));
+      top: 10%;
+      height: 80%;
+      width: calc(var(--margin) - var(--hide-bar-padding) * 2);
+    }
+
+    &::before{
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0 calc(var(--margin) * -2 - 1px) 0 calc(var(--margin) * -1 - 2px);
+    }
+  }
+
+  /* launcher splitter would sit there resizing nothing */
+  #sidebar-launcher-splitter {display: none !important;}
+
+  /* CLEAN MODE
+
+     the page and nothing else not even the hover zones so the panels stay put
+     they still come out for keyboard shortcuts so ctrl l and ctrl t keep working for the brave */
+  &[titlepreface*="\180B"]{
+    #navigator-toolbox, #sidebar-container {&::before, &::after {display: none;}}
+    #downloads-indicator-progress-inner::before {display: none;}
+  }
+
+  /* PINNED PANELS
+
+     for people who want to see their tabs like it is 2010 again
+     a pinned panel goes back into the layout and shoves the website aside */
+
+  &[titlepreface*="\2064"]:not([titlepreface*="\180B"]) #sidebar-container,
+  &[titlepreface*="\206A"]:not([titlepreface*="\180B"]) #navigator-toolbox
+  {
+    position: relative !important;
+    inset: auto !important;
+    translate: none !important;
+    &::before, &::after {display: none;}
+  }
+
+  &[titlepreface*="\2064"]:not([titlepreface*="\180B"]) #sidebar-container {margin: var(--margin) 0 var(--margin) var(--margin) !important;}
+  &[titlepreface*="\206A"]:not([titlepreface*="\180B"]) #navigator-toolbox {margin: var(--margin) var(--margin) 0 !important;}
+}
+
+/* panels dim in inactive windows like everyone at 3am */
+#navigator-toolbox > *, #sidebar-container > * {opacity: var(--dyn-opct);}
+
+/* NAVBAR DETAILS */
+
+#nav-bar, #PersonalToolbar {background: transparent !important; border: none !important;}
+#nav-bar-customization-target > * {max-height: var(--toolbar-item-hgt) !important;}
+
+/* url centered when you are not typing */
+#urlbar:not([popover-open], :focus-within) #urlbar-input {text-align: center !important;}
+
+/* loading progress behind the address */
+#main-window:has(.tabbrowser-tab[selected][busy]) #urlbar:not([popover-open]) #urlbar-background{
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--shy-color) 10%, transparent) 0 var(--shy-tab-load-pcent),
+    color-mix(in srgb, var(--bt-col) 10%, transparent) var(--shy-tab-load-pcent) 100%
+  ) !important;
+}
+
+/*
+
+SIDEBAR PANEL
+
+bookmarks and history and friends opened from the launcher
+stays in the layout and pushes the website since it has its own close button and that is enough excitement
+
+*/
+
+#sidebar-box{
+  margin-block: var(--top-margin) var(--bottom-margin) !important;
+  margin-inline-start: var(--left-margin) !important;
+  padding: 0 !important;
+}
+#sidebar {border-radius: var(--big-rounding) !important; border: var(--outline) !important;}
+#sidebar-splitter {background: transparent !important; border: none !important;}
+
+/*
+
+STATUS PANEL
+
+the link address at the bottom
+
+*/
+
+#statuspanel #statuspanel-label{
+  padding-inline: 6px !important;
+  border-radius: var(--big-rounding) !important;
+  background-color: var(--tb-col) !important;
+  color: var(--bt-col) !important;
+  border: var(--outline) !important;
+  outline: var(--shadow) !important;
+}
