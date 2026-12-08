@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "__MSG_name__",
   "description": "__MSG_description__",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "default_locale": "en",
   "icons": {
     "48": "icon.svg",
@@ -40,6 +40,18 @@
         "default": "Alt+Shift+C"
       },
       "description": "__MSG_cleanModeCommand__"
+    },
+    "toggle-pin-tabs": {
+      "suggested_key": {
+        "default": "Alt+Shift+T"
+      },
+      "description": "__MSG_pinTabsCommand__"
+    },
+    "toggle-pin-top": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      },
+      "description": "__MSG_pinTopCommand__"
     }
   }
 }

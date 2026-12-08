@@ -10,8 +10,8 @@
   "accent_pink": { "message": "Pink" },
   "panels": { "message": "Panels" },
   "cleanMode": { "message": "Clean mode (Alt+Shift+C)" },
-  "pinTabs": { "message": "Always show tabs" },
-  "pinTop": { "message": "Always show the top bar" },
+  "pinTabs": { "message": "Always show tabs (Alt+Shift+T)" },
+  "pinTop": { "message": "Always show the top bar (Alt+Shift+B)" },
   "look": { "message": "Look" },
   "accentFromIcons": { "message": "Use the icon color as accent" },
   "floatingSearch": { "message": "Floating search" },
@@ -20,5 +20,7 @@
   "contextMenuIcons": { "message": "Icons in context menus" },
   "monoToolbarIcons": { "message": "Monochrome extension icons" },
   "monoContextIcons": { "message": "Monochrome extension menu icons" },
-  "cleanModeCommand": { "message": "Toggle clean mode" }
+  "cleanModeCommand": { "message": "Toggle clean mode" },
+  "pinTabsCommand": { "message": "Pin or unpin the tabs panel" },
+  "pinTopCommand": { "message": "Pin or unpin the top bar" }
 }

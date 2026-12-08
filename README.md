@@ -30,13 +30,14 @@ It no longer needs Sidebery or the Userchrome Toggle extension. Tabs are Firefox
 | - | Accent color presets, a clean mode with a shortcut, and pinned panels |
 | - | Icons for the tab context menu and for the menu entries Firefox added since |
 | - | Drag the window by the margin around the page |
+| - | Window buttons shaped like the other toolbar buttons |
 
 ## Install
 
 1. Open `about:support` and click **Open Folder** next to **Profile Folder**.
 2. Copy the `chrome` folder and `user.js` from this repository into that folder. If a `chrome` folder already exists, back it up first.
 3. Restart Firefox.
-4. If the tabs show as icons only, click the sidebar button (top left) once to expand them.
+4. If the tabs show as a slim strip of icons, click the sidebar button (top left) to switch to the floating panel.
 
 `user.js` turns on what the theme needs: custom stylesheets, the new sidebar with vertical tabs, and SVG icon colors. It also enables a few small address bar features. Read it before you copy it.
 
@@ -59,13 +60,31 @@ To use the settings in private windows, allow the extension to **Run in Private 
 * Panels stay out while you hover them, type in them, or have one of their menus open.
 * The thin bar on the top edge shows page loading and download progress.
 
+### Keeping panels on screen
+
+| How | What stays |
+| --- | --- |
+| Sidebar button (top left) | Toggles between the floating tabs panel and a slim strip of tab icons that stays on screen |
+| Menu bar on (right-click the toolbar, **Menu Bar**) | The top bar, pinned above the page with the menu bar |
+| `Alt+Shift+T` or right-click a tab, **Always show tabs** | The full tabs panel (extension) |
+| `Alt+Shift+B` | The top bar (extension) |
+
+A pinned panel takes its own space and pushes the page aside instead of covering it.
+
+### Tabs
+
+* Pinned tabs show as tiles above a thin line, regular tabs and tab groups below it.
+* The active tab has an accent outline. Hovering a tab shows its close button.
+* Tabs that are not loaded yet, for example after a restart, are dimmed.
+* Drag tabs to reorder them. The panel stays open while you drag.
+
 ### Settings
 
 | Setting | What it does |
 | --- | --- |
 | Accent color | Blue, red, purple, green, orange or pink |
 | Clean mode (`Alt+Shift+C`) | The page and nothing else. No margins, no edge bars, no hover. Keyboard shortcuts still bring the panels out |
-| Always show tabs / top bar | Pins a panel in place and pushes the page aside |
+| Always show tabs / top bar (`Alt+Shift+T` / `Alt+Shift+B`) | Pins a panel in place and pushes the page aside |
 | Accent from icon color | Uses your Firefox theme's icon color as the accent |
 | Floating search | The address bar drops to the middle of the window while you type |
 | Compact extensions menu | Extensions panel as a grid of icons |

@@ -24,14 +24,49 @@ browser.menus.onHidden.addListener(() => {
   apply();
 });
 
-// keyboard shortcut for clean mode because opening a popup to hide everything defeats the point
-browser.commands.onCommand.addListener(async command => {
-  if (command !== "toggle-clean-mode") return;
-  const { cleanMode = false } = await browser.storage.local.get("cleanMode");
-  browser.storage.local.set({ cleanMode: !cleanMode });
+// panel switches reachable without opening the popup
+// shortcuts for keyboard people and right click entries for everyone else
+const SWITCHES = [
+  { key: "cleanMode", command: "toggle-clean-mode", contexts: ["action"] },
+  { key: "pinTabs",   command: "toggle-pin-tabs",   contexts: ["action", "tab"] },
+  { key: "pinTop",    command: "toggle-pin-top",    contexts: ["action"] },
+];
+
+const flip = async key => {
+  const s = await browser.storage.local.get(key);
+  browser.storage.local.set({ [key]: !s[key] });
+};
+
+browser.commands.onCommand.addListener(command => {
+  const sw = SWITCHES.find(x => x.command === command);
+  if (sw) flip(sw.key);
 });
 
-browser.runtime.onStartup.addListener(apply);
-browser.runtime.onInstalled.addListener(apply);
+browser.menus.onClicked.addListener(info => {
+  if (SWITCHES.some(x => x.key === info.menuItemId)) flip(info.menuItemId);
+});
+
+// menus get rebuilt on every start because remembering them is apparently too much to ask
+async function buildMenus() {
+  const s = await browser.storage.local.get();
+  await browser.menus.removeAll();
+  for (const sw of SWITCHES) {
+    browser.menus.create({
+      id: sw.key,
+      type: "checkbox",
+      title: browser.i18n.getMessage(sw.key),
+      contexts: sw.contexts,
+      checked: !!s[sw.key],
+    });
+  }
+}
+
+async function syncMenus() {
+  const s = await browser.storage.local.get();
+  for (const sw of SWITCHES) browser.menus.update(sw.key, { checked: !!s[sw.key] });
+}
+
+browser.runtime.onStartup.addListener(() => { apply(); buildMenus(); });
+browser.runtime.onInstalled.addListener(() => { apply(); buildMenus(); });
 browser.windows.onCreated.addListener(apply);
-browser.storage.onChanged.addListener(apply);
+browser.storage.onChanged.addListener(() => { apply(); syncMenus(); });

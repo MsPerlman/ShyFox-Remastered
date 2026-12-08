@@ -10,8 +10,8 @@
   "accent_pink": { "message": "Rose" },
   "panels": { "message": "Panneaux" },
   "cleanMode": { "message": "Mode épuré (Alt+Maj+C)" },
-  "pinTabs": { "message": "Toujours afficher les onglets" },
-  "pinTop": { "message": "Toujours afficher la barre du haut" },
+  "pinTabs": { "message": "Toujours afficher les onglets (Alt+Maj+T)" },
+  "pinTop": { "message": "Toujours afficher la barre du haut (Alt+Maj+B)" },
   "look": { "message": "Apparence" },
   "accentFromIcons": { "message": "Accent de la couleur des icônes" },
   "floatingSearch": { "message": "Recherche flottante" },
@@ -20,5 +20,7 @@
   "contextMenuIcons": { "message": "Icônes dans les menus contextuels" },
   "monoToolbarIcons": { "message": "Icônes d'extensions monochromes" },
   "monoContextIcons": { "message": "Icônes monochromes dans les menus d'extensions" },
-  "cleanModeCommand": { "message": "Activer ou couper le mode épuré" }
+  "cleanModeCommand": { "message": "Activer ou couper le mode épuré" },
+  "pinTabsCommand": { "message": "Épingler ou libérer les onglets" },
+  "pinTopCommand": { "message": "Épingler ou libérer la barre du haut" }
 }

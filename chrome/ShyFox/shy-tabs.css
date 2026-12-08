@@ -18,6 +18,30 @@ pinned tabs become fat tiles and the selected tab wears the accent color
   --tab-background-color-hover: color-mix(in srgb, var(--bt-col) 8%, transparent) !important;
 }
 
+/* rows a bit tighter because firefox spaces them like a touchscreen nobody owns */
+#tabbrowser-tabs[orient="vertical"] {
+  --tab-min-height: 34px !important;
+  --tab-margin-block: 1px !important;
+  .tabbrowser-tab:not([pinned]) {padding-block: 1px !important;}
+}
+
+/* tabs that never loaded since the last restart look half asleep so you know clicking them takes a second */
+#tabbrowser-tabs[orient="vertical"] .tabbrowser-tab[pending]:not([selected]) .tab-content {opacity: 0.55;}
+
+/* a thin line between the pinned tiles and the rest because floating icons over a list confuse everyone */
+#tabbrowser-tabs[orient="vertical"][expanded] #vertical-pinned-tabs-splitter{
+  min-height: 1px !important;
+  margin: 6px 12px !important;
+  background: color-mix(in srgb, var(--bt-col) 15%, transparent) !important;
+}
+
+/* new tab button quiet until you go for it and then it lights up in the accent */
+#tabbrowser-arrowscrollbox[orient="vertical"] #tabs-newtab-button,
+#vertical-tabs-newtab-button{
+  opacity: 0.7;
+  &:hover {opacity: 1; color: var(--shy-color) !important;}
+}
+
 /* the launcher sizes itself from the pinned tab width so it has to be told the panel is the panel */
 sidebar-main {--sidebar-expanded-launcher-width: 100% !important;}
 

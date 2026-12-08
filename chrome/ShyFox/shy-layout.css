@@ -81,7 +81,7 @@ panels stay out while hovered or focused or while one of their menus is open
     }
 
     /* revealed */
-    &:is(:hover, :focus-within, :has([open], [popover-open], #toolbar-menubar:not([inactive]))){
+    &:is(:hover, :focus-within, :has([open]:not(tab), [popover-open], #toolbar-menubar:not([inactive]))){
       translate: none !important;
       transition-delay: 0s !important;
       &::after {opacity: 0;}
@@ -99,6 +99,8 @@ so the hover zone digs a bit into the page and nobody will notice
   &[sizemode="normal"] {--top-grab: 9px;}
 
   #navigator-toolbox{
+    /* sits above the tabs panel when both are out or the back button ends up under a pinned tab */
+    z-index: 11 !important;
     top: var(--margin);
     left: calc(var(--margin) * 2);
     right: calc(var(--margin) * 2);
@@ -198,17 +200,31 @@ so the hover zone digs a bit into the page and nobody will notice
      for people who want to see their tabs like it is 2010 again
      a pinned panel goes back into the layout and shoves the website aside */
 
-  &[titlepreface*="\2064"]:not([titlepreface*="\180B"]) #sidebar-container,
-  &[titlepreface*="\206A"]:not([titlepreface*="\180B"]) #navigator-toolbox
-  {
-    position: relative !important;
-    inset: auto !important;
-    translate: none !important;
-    &::before, &::after {display: none;}
-  }
+  /* three ways in because nobody reads settings
+     the extension pins either panel
+     the native sidebar button collapses the launcher and a collapsed launcher now stays out as a slim strip
+     turning the menu bar on pins the top bar instead of letting it sit on top of the page forever */
+  &:not([titlepreface*="\180B"]){
+    &[titlepreface*="\2064"] #sidebar-container,
+    #sidebar-container:not([sidebar-launcher-expanded]),
+    &[titlepreface*="\206A"] #navigator-toolbox,
+    &:has(#toolbar-menubar:not([autohide])) #navigator-toolbox
+    {
+      position: relative !important;
+      inset: auto !important;
+      translate: none !important;
+      &::before, &::after {display: none;}
+    }
 
-  &[titlepreface*="\2064"]:not([titlepreface*="\180B"]) #sidebar-container {margin: var(--margin) 0 var(--margin) var(--margin) !important;}
-  &[titlepreface*="\206A"]:not([titlepreface*="\180B"]) #navigator-toolbox {margin: var(--margin) var(--margin) 0 !important;}
+    &[titlepreface*="\2064"] #sidebar-container,
+    #sidebar-container:not([sidebar-launcher-expanded]) {margin: var(--margin) 0 var(--margin) var(--margin) !important;}
+
+    /* slim strip keeps the native collapsed width instead of the floating one */
+    #sidebar-container:not([sidebar-launcher-expanded]) {width: auto !important;}
+
+    &[titlepreface*="\206A"] #navigator-toolbox,
+    &:has(#toolbar-menubar:not([autohide])) #navigator-toolbox {margin: var(--margin) var(--margin) 0 !important;}
+  }
 }
 
 /* panels dim in inactive windows like everyone at 3am */
@@ -218,6 +234,21 @@ so the hover zone digs a bit into the page and nobody will notice
 
 #nav-bar, #PersonalToolbar {background: transparent !important; border: none !important;}
 #nav-bar-customization-target > * {max-height: var(--toolbar-item-hgt) !important;}
+
+/* window controls dressed like every other button on the bar
+   windows wants them as big grey slabs glued to the edge and windows does not get a vote here */
+#navigator-toolbox .titlebar-buttonbox .titlebar-button{
+  /* same 32 pixel box as the buttons next door since their variables do not reach this far */
+  width: 32px !important;
+  height: 32px !important;
+  padding: 8px !important;
+  margin: auto 2px !important;
+  border-radius: var(--toolbarbutton-border-radius) !important;
+  &:hover {background-color: color-mix(in srgb, var(--bt-col) 15%, transparent) !important;}
+  &:hover:active {background-color: color-mix(in srgb, var(--bt-col) 25%, transparent) !important;}
+  &.titlebar-close:hover {background-color: #E81123 !important; color: white !important;}
+}
+#navigator-toolbox .titlebar-buttonbox-container {margin-inline-end: var(--toolbar-start-end-padding) !important;}
 
 /* url centered when you are not typing */
 #urlbar:not([popover-open], :focus-within) #urlbar-input {text-align: center !important;}
