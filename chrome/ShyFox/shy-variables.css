@@ -8,7 +8,9 @@ change these freely nothing explodes probably
 */
 
 :root{
-  /* accent color */
+  /* accent color
+     this one is also the only accent internal pages like about preferences ever see
+     since they cannot read the window title so the installer writes your pick here */
   --shy-accent-color: #3584E4;
 
   /* window border thickness and most margins */
@@ -23,6 +25,7 @@ change these freely nothing explodes probably
   /* animations */
   --trans-dur: 0.25s;
   --hide-delay: 0.3s;          /* how long a panel lingers after the mouse leaves */
+  --show-delay: 0.15s;         /* how long the mouse has to sit on an edge before a panel bothers to come out */
 
   /* widths */
   --sdbr-wdt: 300px;           /* vertical tabs panel */
@@ -46,11 +49,25 @@ change these freely nothing explodes probably
 /* accent presets picked from the settings button
    it hides an invisible character in the window title and css sniffs it out because that is the only door left open */
 :root{
+  &[titlepreface*="\FE08"]{--shy-accent-color: #3584E4;}
   &[titlepreface*="\206B"]{--shy-accent-color: #FA1E4E;}
   &[titlepreface*="\206C"]{--shy-accent-color: #9141AC;}
   &[titlepreface*="\206D"]{--shy-accent-color: #2EC27E;}
   &[titlepreface*="\206E"]{--shy-accent-color: #FF7800;}
   &[titlepreface*="\206F"]{--shy-accent-color: #E66197;}
+}
+
+/* size presets from the settings button
+   same invisible character trick with variation selectors since the other invisible ones ran out of patience */
+:root{
+  &[titlepreface*="\FE00"]{--sdbr-wdt: 250px;}
+  &[titlepreface*="\FE01"]{--sdbr-wdt: 370px;}
+  &[titlepreface*="\FE02"]{--margin: 0.4rem;}
+  &[titlepreface*="\FE03"]{--margin: 1.3rem;}
+  &[titlepreface*="\FE04"]{--trans-dur: 0.12s; --hide-delay: 0.15s;}
+  &[titlepreface*="\FE05"]{--trans-dur: 0.4s;  --hide-delay: 0.5s;}
+  &[titlepreface*="\FE06"]{--show-delay: 0s;}
+  &[titlepreface*="\FE07"]{--show-delay: 0.4s;}
 }
 
 /* accent color follows toolbar icons if the settings button says so */

@@ -22,5 +22,22 @@
   "monoContextIcons": { "message": "Icônes monochromes dans les menus d'extensions" },
   "cleanModeCommand": { "message": "Activer ou couper le mode épuré" },
   "pinTabsCommand": { "message": "Épingler ou libérer les onglets" },
-  "pinTopCommand": { "message": "Épingler ou libérer la barre du haut" }
+  "pinTopCommand": { "message": "Épingler ou libérer la barre du haut" },
+  "sizes": { "message": "Tailles et vitesse" },
+  "tabsWidth": { "message": "Panneau d'onglets" },
+  "tabsWidth_narrow": { "message": "Étroit" },
+  "tabsWidth_normal": { "message": "Normal" },
+  "tabsWidth_wide": { "message": "Large" },
+  "margin": { "message": "Marges" },
+  "margin_thin": { "message": "Fines" },
+  "margin_normal": { "message": "Normales" },
+  "margin_wide": { "message": "Larges" },
+  "speed": { "message": "Animations" },
+  "speed_fast": { "message": "Rapides" },
+  "speed_normal": { "message": "Normales" },
+  "speed_slow": { "message": "Lentes" },
+  "revealDelay": { "message": "Délai d'apparition" },
+  "revealDelay_none": { "message": "Aucun" },
+  "revealDelay_short": { "message": "Court" },
+  "revealDelay_long": { "message": "Long" }
 }

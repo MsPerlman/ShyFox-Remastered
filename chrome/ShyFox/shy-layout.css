@@ -80,8 +80,15 @@ panels stay out while hovered or focused or while one of their menus is open
       transition: opacity var(--trans-dur);
     }
 
-    /* revealed */
-    &:is(:hover, :focus-within, :has([open]:not(tab), [popover-open], #toolbar-menubar:not([inactive]))){
+    /* revealed
+       the mouse has to mean it for a moment because brushing the edge on the way to the taskbar is not a request
+       keyboard focus and open menus skip the wait since nobody presses ctrl l by accident */
+    &:hover{
+      translate: none !important;
+      transition-delay: var(--show-delay) !important;
+      &::after {opacity: 0;}
+    }
+    &:is(:focus-within, :has([open]:not(tab), [popover-open], #toolbar-menubar:not([inactive]))){
       translate: none !important;
       transition-delay: 0s !important;
       &::after {opacity: 0;}
@@ -148,7 +155,7 @@ so the hover zone digs a bit into the page and nobody will notice
     background: linear-gradient(to right, var(--shy-color) 0 var(--download-progress-pcent), var(--bt-col) var(--download-progress-pcent) 100%);
     pointer-events: none;
   }
-  &[titlepreface*="A"] #downloads-indicator-progress-inner::before {display: none;}
+  &[titlepreface*="\206A"] #downloads-indicator-progress-inner::before {display: none;}
 
   /* LEFT VERTICAL TABS */
 

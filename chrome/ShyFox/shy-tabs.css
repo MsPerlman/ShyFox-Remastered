@@ -89,3 +89,27 @@ sidebar-main {--sidebar-expanded-launcher-width: 100% !important;}
     right: 2px;
   }
 }
+
+/* TAB GROUPS
+
+   firefox draws the group name as a tiny solid pill that looks like a button nobody should press
+   in the wide panel it becomes a proper header row tinted with the group color so the list reads like folders
+   collapsed groups keep the solid pill so you can still tell at a glance that something is folded away */
+
+#tabbrowser-tabs[orient="vertical"][expanded] tab-group {
+  .tab-group-label-container {padding-inline: 4px !important;}
+
+  .tab-group-label {
+    max-width: none !important;
+    width: 100%;
+    text-align: start !important;
+    padding-inline: 10px !important;
+    border-radius: var(--rounding) !important;
+  }
+
+  &:not([collapsed]) .tab-group-label {
+    background-color: color-mix(in srgb, var(--tab-group-color) 22%, transparent) !important;
+    color: var(--bt-col) !important;
+    box-shadow: inset 3px 0 0 var(--tab-group-color);
+  }
+}

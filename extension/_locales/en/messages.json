@@ -22,5 +22,22 @@
   "monoContextIcons": { "message": "Monochrome extension menu icons" },
   "cleanModeCommand": { "message": "Toggle clean mode" },
   "pinTabsCommand": { "message": "Pin or unpin the tabs panel" },
-  "pinTopCommand": { "message": "Pin or unpin the top bar" }
+  "pinTopCommand": { "message": "Pin or unpin the top bar" },
+  "sizes": { "message": "Size and speed" },
+  "tabsWidth": { "message": "Tabs panel" },
+  "tabsWidth_narrow": { "message": "Narrow" },
+  "tabsWidth_normal": { "message": "Normal" },
+  "tabsWidth_wide": { "message": "Wide" },
+  "margin": { "message": "Margins" },
+  "margin_thin": { "message": "Thin" },
+  "margin_normal": { "message": "Normal" },
+  "margin_wide": { "message": "Wide" },
+  "speed": { "message": "Animations" },
+  "speed_fast": { "message": "Fast" },
+  "speed_normal": { "message": "Normal" },
+  "speed_slow": { "message": "Slow" },
+  "revealDelay": { "message": "Reveal delay" },
+  "revealDelay_none": { "message": "None" },
+  "revealDelay_short": { "message": "Short" },
+  "revealDelay_long": { "message": "Long" }
 }

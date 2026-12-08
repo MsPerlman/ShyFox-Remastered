@@ -7,7 +7,7 @@
 }
 
 body {
-  width: 260px;
+  width: 290px;
   margin: 0;
   padding: 12px 14px 14px;
 }
@@ -61,4 +61,43 @@ label {
 input[type="checkbox"] {
   accent-color: var(--accent);
   margin: 0;
+}
+
+/* size switches with the label on the left and three pills on the right */
+#choices {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 6px;
+}
+
+.segments {
+  /* fixed columns so the pills line up row after row instead of drifting with the word length */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 0 0 168px;
+  padding: 2px;
+  border-radius: 8px;
+  background: color-mix(in srgb, CanvasText 8%, transparent);
+
+  button {
+    font: inherit;
+    font-size: 0.9em;
+    padding: 3px 8px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &:hover {background: color-mix(in srgb, CanvasText 8%, transparent);}
+    &[aria-checked="true"] {background: var(--accent); color: white;}
+  }
 }

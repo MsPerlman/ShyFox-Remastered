@@ -1,0 +1,43 @@
+# runs on every push so addons.mozilla.org is not the first one to tell us the extension is broken
+name: Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # the same linter addons.mozilla.org runs before it signs anything
+      - run: npx --yes web-ext lint --source-dir extension
+
+  theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # the settings markers must stay written as escapes like \206A
+      # a raw invisible character in a file is impossible to review and one escape already got mangled into garbage once
+      - name: No raw invisible characters
+        run: |
+          python3 - <<'EOF'
+          import pathlib, re, sys
+          bad = re.compile("[\u0080-\u009f᠋-᠏​-⁯︀-️]")
+          found = False
+          for p in [*pathlib.Path("chrome").rglob("*.css"), *pathlib.Path("extension").rglob("*.js")]:
+              for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+                  if bad.search(line):
+                      print(f"{p}:{n}: raw invisible character, write it as an escape")
+                      found = True
+          sys.exit(found)
+          EOF
+
+      - name: Installers parse
+        run: |
+          sh -n install.sh
+          pwsh -NoProfile -Command '$e = $null; [System.Management.Automation.Language.Parser]::ParseFile("install.ps1", [ref]$null, [ref]$e) | Out-Null; if ($e) { $e; exit 1 }'

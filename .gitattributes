@@ -1,0 +1,2 @@
+# shell scripts break on windows line endings and so does everyone running them
+*.sh text eol=lf

@@ -16,7 +16,7 @@ const TOGGLES = [
 
 // colors must match the presets in shy variables css or someone gets a very confusing evening
 const ACCENTS = [
-  { key: "blue",   color: "#3584E4", mark: "" },
+  { key: "blue",   color: "#3584E4", mark: "\uFE08" },
   { key: "red",    color: "#FA1E4E", mark: "\u206B" },
   { key: "purple", color: "#9141AC", mark: "\u206C" },
   { key: "green",  color: "#2EC27E", mark: "\u206D" },
@@ -24,9 +24,20 @@ const ACCENTS = [
   { key: "pink",   color: "#E66197", mark: "\u206F" },
 ];
 
+// three step sizes because the title can only carry yes or no so every step needs its own character
+// the middle one is the default and costs nothing
+const CHOICES = [
+  { key: "tabsWidth",   options: [["narrow", "\uFE00"], ["normal", ""], ["wide", "\uFE01"]] },
+  { key: "margin",      options: [["thin",   "\uFE02"], ["normal", ""], ["wide", "\uFE03"]] },
+  { key: "speed",       options: [["fast",   "\uFE04"], ["normal", ""], ["slow", "\uFE05"]] },
+  { key: "revealDelay", options: [["none",   "\uFE06"], ["short",  ""], ["long", "\uFE07"]] },
+];
+
 const valueOf = (s, t) => s[t.key] ?? t.def;
+const choiceOf = (s, c) => s[c.key] ?? c.options.find(o => o[1] === "")[0];
 
 // a mark only shows up when a setting moves away from its default
 const preface = s =>
   TOGGLES.filter(t => valueOf(s, t) !== t.def).map(t => t.mark).join("") +
+  CHOICES.map(c => c.options.find(o => o[0] === choiceOf(s, c))?.[1] ?? "").join("") +
   (ACCENTS.find(a => a.key === s.accent)?.mark ?? "");

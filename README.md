@@ -31,13 +31,37 @@ It no longer needs Sidebery or the Userchrome Toggle extension. Tabs are Firefox
 | - | Icons for the tab context menu and for the menu entries Firefox added since |
 | - | Drag the window by the margin around the page |
 | - | Window buttons shaped like the other toolbar buttons |
+| - | Size, margin, animation and reveal delay presets |
+| - | Tab groups as tinted header rows, a new tab page rebuilt for Firefox 161 |
+| - | Install scripts for Windows, Linux and macOS |
 
 ## Install
 
-1. Open `about:support` and click **Open Folder** next to **Profile Folder**.
-2. Copy the `chrome` folder and `user.js` from this repository into that folder. If a `chrome` folder already exists, back it up first.
-3. Restart Firefox.
-4. If the tabs show as a slim strip of icons, click the sidebar button (top left) to switch to the floating panel.
+Download this repository (**Code**, **Download ZIP**) and unzip it. Close Firefox, then run the installer from the unzipped folder.
+
+**Windows**, in PowerShell:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+**Linux and macOS**, in a terminal:
+
+```sh
+sh install.sh
+```
+
+The installer finds the profile Firefox opens, moves any existing `chrome` folder and `user.js` to a dated backup next to them, and copies the theme. Options:
+
+| Windows | Linux and macOS | What it does |
+| --- | --- | --- |
+| `-Accent red` | `--accent red` | Accent color for the toolbars and internal pages: blue, red, purple, green, orange or pink |
+| `-ProfilePath <folder>` | `--profile <folder>` | Install into another profile (see `about:support`, **Profile Folder**) |
+| `-NoUserJs` | `--no-user-js` | Keep your own `user.js` |
+
+Start Firefox. If the tabs show as a slim strip of icons, click the sidebar button (top left) to switch to the floating panel.
+
+To install by hand instead: open `about:support`, click **Open Folder** next to **Profile Folder**, and copy the `chrome` folder and `user.js` into that folder.
 
 `user.js` turns on what the theme needs: custom stylesheets, the new sidebar with vertical tabs, and SVG icon colors. It also enables a few small address bar features. Read it before you copy it.
 
@@ -54,6 +78,7 @@ To use the settings in private windows, allow the extension to **Run in Private 
 
 ## Using it
 
+* Panels come out when the mouse rests on a window edge for a short moment, so brushing past an edge does nothing.
 * **Top edge:** the toolbox, with the address bar, buttons and window controls. `Ctrl+L` brings it out too.
 * **Left edge:** the vertical tabs, with the sidebar launcher at the bottom.
 * **Margin around the page:** drag it to move the window.
@@ -74,6 +99,7 @@ A pinned panel takes its own space and pushes the page aside instead of covering
 ### Tabs
 
 * Pinned tabs show as tiles above a thin line, regular tabs and tab groups below it.
+* Tab groups show as a header row tinted with the group color. Click it to fold the group, which then shows as a solid pill.
 * The active tab has an accent outline. Hovering a tab shows its close button.
 * Tabs that are not loaded yet, for example after a restart, are dimmed.
 * Drag tabs to reorder them. The panel stays open while you drag.
@@ -85,12 +111,20 @@ A pinned panel takes its own space and pushes the page aside instead of covering
 | Accent color | Blue, red, purple, green, orange or pink |
 | Clean mode (`Alt+Shift+C`) | The page and nothing else. No margins, no edge bars, no hover. Keyboard shortcuts still bring the panels out |
 | Always show tabs / top bar (`Alt+Shift+T` / `Alt+Shift+B`) | Pins a panel in place and pushes the page aside |
+| Tabs panel | Narrow, normal or wide |
+| Margins | Thin, normal or wide gap around the page |
+| Animations | Fast, normal or slow panels |
+| Reveal delay | How long the mouse has to rest on an edge: none, short or long |
 | Accent from icon color | Uses your Firefox theme's icon color as the accent |
 | Floating search | The address bar drops to the middle of the window while you type |
 | Compact extensions menu | Extensions panel as a grid of icons |
 | Larger context menus | More padding in right-click menus |
 | Context menu icons | Icons next to every entry in right-click menus |
 | Monochrome extension icons (toolbar, menus) | Two settings that recolor known extension icons to match the theme |
+
+### New tab page
+
+The new tab page shows the ShyFox wallpaper behind see-through tiles and cards. If you pick a wallpaper in the new tab page settings, Firefox's own wallpaper is used instead. Replace `chrome/wallpaper.png` (and optionally `chrome/wallpaper-light.png` for light themes) to use your own picture.
 
 ### Customizing
 
@@ -101,6 +135,7 @@ Sizes, roundings, colors and animation timings live at the top of `chrome/ShyFox
 --margin: 0.8rem;             /* gap around the page */
 --sdbr-wdt: 300px;            /* tabs panel width */
 --hide-delay: 0.3s;           /* how long a panel waits before hiding */
+--show-delay: 0.15s;          /* how long the mouse rests on an edge before a panel shows */
 ```
 
 ## How the settings reach the CSS
@@ -109,7 +144,7 @@ A WebExtension cannot change `about:config` or edit `userChrome.css`. The extens
 
 ## Known limitations
 
-* Internal pages such as `about:preferences` cannot see the window title, so they keep the default blue accent.
+* Internal pages such as `about:preferences` and the new tab page cannot see the window title, so they use the accent written in `shy-variables.css`. Pick the same color with the installer's accent option, or edit `--shy-accent-color` in that file.
 * The monochrome icon option for Simple Translate on web pages still uses the `shyfox.enable.ext.mono.context.icons` pref in `about:config`, for the same reason.
 * Tested on Windows. Linux should work. macOS is untested.
 * Firefox changes its interface often. Report what breaks.
